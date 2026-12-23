@@ -482,7 +482,8 @@ end)
 -- ===== コース作り(管理者) =====
 lib.addCommand('racetrack', {
     help = 'レースのコース: new 名前 [周回数] / list / delete 番号 / target 番号 倍率(1.0が標準。大きいほど目標タイムが緩い)',
-    params = { { name = 'sub', type = 'string' }, { name = 'a', type = 'string', optional = true }, { name = 'b', type = 'string', optional = true } },
+    -- type = 'string' にすると、ox_lib が数字だけの言葉（番号・周回数）を断るので、a と b には付けない
+    params = { { name = 'sub', type = 'string' }, { name = 'a', optional = true }, { name = 'b', optional = true } },
     restricted = 'group.admin',
 }, function(src, args)
     local id = tonumber(args.a)
